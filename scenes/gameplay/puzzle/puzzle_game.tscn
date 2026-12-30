@@ -1,0 +1,404 @@
+[gd_scene load_steps=5 format=3 uid="uid://edenpuzzlegame01"]
+
+[ext_resource type="Script" path="res://scripts/gameplay/puzzle/puzzle_manager.gd" id="1_manager"]
+[ext_resource type="PackedScene" uid="uid://edenpuzzleboard01" path="res://scenes/gameplay/puzzle/puzzle_board.tscn" id="2_board"]
+[ext_resource type="Script" path="res://scripts/gameplay/puzzle/level_manager.gd" id="3_level"]
+
+[sub_resource type="StyleBoxFlat" id="StylePanel"]
+bg_color = Color(0.055, 0.075, 0.09, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.36, 0.42, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="PuzzleGame" type="Node"]
+process_mode = 3
+script = ExtResource("1_manager")
+
+[node name="LevelManager" type="Node" parent="."]
+script = ExtResource("3_level")
+
+[node name="Board" parent="." instance=ExtResource("2_board")]
+process_mode = 1
+z_index = 100
+layout_mode = 0
+offset_left = 42.0
+offset_top = 342.0
+offset_right = 678.0
+offset_bottom = 978.0
+
+[node name="UI" type="Control" parent="."]
+process_mode = 3
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="UI"]
+z_index = -100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.055, 0.07, 1)
+mouse_filter = 2
+
+[node name="SafeArea" type="MarginContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+mouse_filter = 2
+
+[node name="Content" type="Control" parent="UI/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="Label" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 664.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 34
+text = "EDEN"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 52.0
+offset_right = 664.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.62, 0.7, 0.76, 1)
+text = "RESTORE • BUILD • DISCOVER"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 78.0
+offset_right = 664.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 20
+text = "LEVEL 1"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 36.0
+offset_right = 664.0
+offset_bottom = 84.0
+text = "Ⅱ  Pause"
+mouse_filter = 0
+
+[node name="TopBar" type="HBoxContainer" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 112.0
+offset_right = 664.0
+offset_bottom = 162.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MovesLabel" type="Label" parent="UI/SafeArea/Content/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Moves: 0 / 30"
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI/SafeArea/Content/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Score: 0"
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="ObjectiveLabel" type="Label" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 176.0
+offset_right = 664.0
+offset_bottom = 292.0
+theme_override_colors/font_color = Color(0.72, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "OBJECTIVES\nWood: 0 / 12"
+horizontal_alignment = 1
+
+
+[node name="PowerupBar" type="HBoxContainer" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 296.0
+offset_right = 664.0
+offset_bottom = 338.0
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BuilderHammer" type="Button" parent="UI/SafeArea/Content/PowerupBar"]
+custom_minimum_size = Vector2(104, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Hammer (0)"
+
+[node name="AncientBomb" type="Button" parent="UI/SafeArea/Content/PowerupBar"]
+custom_minimum_size = Vector2(104, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Ancient Bomb (0)"
+
+[node name="LightningStrike" type="Button" parent="UI/SafeArea/Content/PowerupBar"]
+custom_minimum_size = Vector2(104, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Lightning (0)"
+
+[node name="WindOfEden" type="Button" parent="UI/SafeArea/Content/PowerupBar"]
+custom_minimum_size = Vector2(104, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Wind (0)"
+
+[node name="TreeBlessing" type="Button" parent="UI/SafeArea/Content/PowerupBar"]
+custom_minimum_size = Vector2(104, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Tree Blessing (0)"
+
+[node name="GuardiansFavor" type="Button" parent="UI/SafeArea/Content/PowerupBar"]
+custom_minimum_size = Vector2(104, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Favor (0)"
+
+[node name="StatusLabel" type="Label" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 982.0
+offset_right = 664.0
+offset_bottom = 1020.0
+theme_override_colors/font_color = Color(0.65, 0.78, 0.84, 1)
+text = "Make matches to restore EDEN."
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="UI/SafeArea/Content"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 1025.0
+offset_right = 180.0
+offset_bottom = 1075.0
+text = "Back to Menu"
+mouse_filter = 0
+
+[node name="PauseOverlay" type="Control" parent="UI/SafeArea/Content"]
+visible = false
+z_index = 20
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Dim" type="ColorRect" parent="UI/SafeArea/Content/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.68)
+mouse_filter = 1
+
+[node name="Panel" type="PanelContainer" parent="UI/SafeArea/Content/PauseOverlay"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 300.0
+offset_right = 582.0
+offset_bottom = 820.0
+theme_override_styles/panel = SubResource("StylePanel")
+
+[node name="VBox" type="VBoxContainer" parent="UI/SafeArea/Content/PauseOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="UI/SafeArea/Content/PauseOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/SafeArea/Content/PauseOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="UI/SafeArea/Content/PauseOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Restart Level"
+
+[node name="SettingsButton" type="Button" parent="UI/SafeArea/Content/PauseOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="UI/SafeArea/Content/PauseOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Exit to Menu"
+
+[node name="PauseSettingsPanel" type="Control" parent="UI/SafeArea/Content"]
+visible = false
+z_index = 30
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Dim" type="ColorRect" parent="UI/SafeArea/Content/PauseSettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+mouse_filter = 1
+
+[node name="Panel" type="PanelContainer" parent="UI/SafeArea/Content/PauseSettingsPanel"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 250.0
+offset_right = 594.0
+offset_bottom = 900.0
+theme_override_styles/panel = SubResource("StylePanel")
+
+[node name="VBox" type="VBoxContainer" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "IN-GAME SETTINGS"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterSlider" type="HSlider" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+value = 85.0
+
+[node name="MusicLabel" type="Label" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+value = 75.0
+
+[node name="SFXLabel" type="Label" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+layout_mode = 2
+text = "Sound Effects"
+
+[node name="SFXSlider" type="HSlider" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+value = 85.0
+
+[node name="Haptics" type="CheckBox" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+layout_mode = 2
+text = "Haptic Feedback"
+button_pressed = true
+
+[node name="CloseButton" type="Button" parent="UI/SafeArea/Content/PauseSettingsPanel/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Back to Pause"
+
+[node name="ResultOverlay" type="Control" parent="UI/SafeArea/Content"]
+visible = false
+z_index = 40
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Dim" type="ColorRect" parent="UI/SafeArea/Content/ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+mouse_filter = 1
+
+[node name="Panel" type="PanelContainer" parent="UI/SafeArea/Content/ResultOverlay"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 300.0
+offset_right = 582.0
+offset_bottom = 820.0
+theme_override_styles/panel = SubResource("StylePanel")
+
+[node name="VBox" type="VBoxContainer" parent="UI/SafeArea/Content/ResultOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="UI/SafeArea/Content/ResultOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="UI/SafeArea/Content/ResultOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Rewards"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PrimaryButton" type="Button" parent="UI/SafeArea/Content/ResultOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Next Level"
+
+[node name="SecondaryButton" type="Button" parent="UI/SafeArea/Content/ResultOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Back to Menu"

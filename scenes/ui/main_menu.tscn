@@ -1,0 +1,116 @@
+[gd_scene load_steps=3 format=3 uid="uid://mainmenu01"]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://dbgoverlay01" path="res://scenes/ui/debug_overlay.tscn" id="2_dbg"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.08, 0.11, 1)
+
+[node name="SafeContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="SafeContainer"]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="SafeContainer/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MenuLayout" type="VBoxContainer" parent="SafeContainer/Content/CenterContainer"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderContainer" type="VBoxContainer" parent="SafeContainer/Content/CenterContainer/MenuLayout"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="SafeContainer/Content/CenterContainer/MenuLayout/HeaderContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "EDEN"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SafeContainer/Content/CenterContainer/MenuLayout/HeaderContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.7, 0.8, 0.7)
+theme_override_font_sizes/font_size = 14
+text = "ETERNO TECH • MOBILE PREVIEW"
+horizontal_alignment = 1
+
+[node name="SaveInfoLabel" type="Label" parent="SafeContainer/Content/CenterContainer/MenuLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.8, 0.9, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "Checking storage..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Spacer" type="Control" parent="SafeContainer/Content/CenterContainer/MenuLayout"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="SafeContainer/Content/CenterContainer/MenuLayout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ContinueButton" type="Button" parent="SafeContainer/Content/CenterContainer/MenuLayout/Buttons"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Continue"
+
+[node name="NewGameButton" type="Button" parent="SafeContainer/Content/CenterContainer/MenuLayout/Buttons"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "New Game"
+
+[node name="SettingsButton" type="Button" parent="SafeContainer/Content/CenterContainer/MenuLayout/Buttons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="SafeContainer/Content/CenterContainer/MenuLayout/Buttons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Exit"
+
+[node name="BottomBar" type="VBoxContainer" parent="SafeContainer/Content"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="VersionLabel" type="Label" parent="SafeContainer/Content/BottomBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.5, 0.55, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "v0.0.1"
+horizontal_alignment = 1
+
+[node name="DebugOverlay" parent="." instance=ExtResource("2_dbg")]

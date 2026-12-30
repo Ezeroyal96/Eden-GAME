@@ -1,0 +1,32 @@
+# Godot 4.x specific ignores
+.godot/
+*.translation
+export_presets.cfg
+*.import
+
+# Mono/C# (if ever utilized in future)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Web & Node dependencies
+node_modules/
+build/
+dist/
+coverage/
+
+# OS and Editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+
+# Environment
+.env*
+!.env.example
+

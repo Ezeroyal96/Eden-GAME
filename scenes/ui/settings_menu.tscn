@@ -1,0 +1,168 @@
+[gd_scene load_steps=3 format=3 uid="uid://settingsmenu01"]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="1_settings"]
+[ext_resource type="PackedScene" uid="uid://dbgoverlay01" path="res://scenes/ui/debug_overlay.tscn" id="2_dbg"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.08, 0.11, 1)
+
+[node name="SafeContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="SafeContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TopBar" type="HBoxContainer" parent="SafeContainer/Content"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="BackButton" type="Button" parent="SafeContainer/Content/TopBar"]
+custom_minimum_size = Vector2(80, 44)
+layout_mode = 2
+text = "‹ Back"
+
+[node name="HeaderTitle" type="Label" parent="SafeContainer/Content/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="SafeContainer/Content/TopBar"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SafeContainer/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_horizontal = 3
+
+
+[node name="Content" type="VBoxContainer" parent="SafeContainer/Content/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="SectionAudio" type="Label" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "AUDIO"
+
+[node name="MasterVol" type="VBoxContainer" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeContainer/Content/ScrollContainer/Content/MasterVol"]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="HSlider" type="HSlider" parent="SafeContainer/Content/ScrollContainer/Content/MasterVol"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+value = 80.0
+
+[node name="MusicVol" type="VBoxContainer" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeContainer/Content/ScrollContainer/Content/MusicVol"]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="HSlider" type="HSlider" parent="SafeContainer/Content/ScrollContainer/Content/MusicVol"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+value = 75.0
+
+[node name="SFXVol" type="VBoxContainer" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeContainer/Content/ScrollContainer/Content/SFXVol"]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="HSlider" type="HSlider" parent="SafeContainer/Content/ScrollContainer/Content/SFXVol"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+value = 80.0
+
+[node name="HSeparator1" type="HSeparator" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="SectionDisplay" type="Label" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "DISPLAY & HARDWARE"
+
+[node name="Graphics" type="HBoxContainer" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeContainer/Content/ScrollContainer/Content/Graphics"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Graphics Quality"
+
+[node name="CycleButton" type="Button" parent="SafeContainer/Content/ScrollContainer/Content/Graphics"]
+custom_minimum_size = Vector2(110, 40)
+layout_mode = 2
+text = "MEDIUM"
+
+[node name="Haptics" type="HBoxContainer" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeContainer/Content/ScrollContainer/Content/Haptics"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Haptic Feedback"
+
+[node name="CheckBox" type="CheckBox" parent="SafeContainer/Content/ScrollContainer/Content/Haptics"]
+layout_mode = 2
+button_pressed = true
+
+[node name="Language" type="HBoxContainer" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeContainer/Content/ScrollContainer/Content/Language"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Language"
+
+[node name="ValueLabel" type="Label" parent="SafeContainer/Content/ScrollContainer/Content/Language"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 0.8)
+text = "English"
+
+[node name="HSeparator2" type="HSeparator" parent="SafeContainer/Content/ScrollContainer/Content"]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="SafeContainer/Content/ScrollContainer/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Reset All to Defaults"
+
+[node name="DebugOverlay" parent="." instance=ExtResource("2_dbg")]

@@ -1,0 +1,32 @@
+{
+  "locale": "en",
+  "name": "English",
+  "strings": {
+    "GAME_TITLE": "EDEN",
+    "DEVELOPER": "Eterno Tech",
+    "BOOT_INITIALIZING": "Initializing EDEN...",
+    "BOOT_VERIFYING_ENGINE": "Verifying Core Engine...",
+    "BOOT_LOADING_PREFS": "Loading User Preferences...",
+    "BOOT_VERIFYING_STORAGE": "Verifying Storage Integrity...",
+    "BOOT_CONFIGURING_AUDIO": "Configuring Audio Channels...",
+    "BOOT_READY": "Ready.",
+    "UI_CONTINUE": "Continue",
+    "UI_NEW_GAME": "New Game",
+    "UI_SETTINGS": "Settings",
+    "UI_EXIT": "Exit",
+    "UI_BACK": "Back",
+    "SETTINGS_TITLE": "Settings",
+    "SETTINGS_AUDIO_SECTION": "Audio",
+    "SETTINGS_MASTER_VOL": "Master Volume",
+    "SETTINGS_MUSIC_VOL": "Music Volume",
+    "SETTINGS_SFX_VOL": "SFX Volume",
+    "SETTINGS_DISPLAY_SECTION": "Display & Hardware",
+    "SETTINGS_GRAPHICS": "Graphics Quality",
+    "SETTINGS_HAPTICS": "Haptic Feedback",
+    "SETTINGS_LANGUAGE": "Language",
+    "SETTINGS_RESET": "Reset All to Defaults",
+    "SAVE_NO_DATA": "No existing save data. Tap New Game to start.",
+    "SAVE_ACTIVE": "Active Save: {username} ({player_id})",
+    "DEBUG_HEADER": "EDEN ENGINE DIAGNOSTICS"
+  }
+}
